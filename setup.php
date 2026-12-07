@@ -7,8 +7,9 @@ use GlpiPlugin\Projecttaskdashboard\Api\GithubLinkController;
 use GlpiPlugin\Projecttaskdashboard\DashboardTab;
 use GlpiPlugin\Projecttaskdashboard\Search\DashboardAjaxSearchContext;
 use GlpiPlugin\Projecttaskdashboard\Search\MyTasksAjaxSearchContext;
+use GlpiPlugin\Projecttaskdashboard\Search\SupervisionAjaxSearchContext;
 
-const PLUGIN_PROJECTTASKDASHBOARD_VERSION = '0.7.0';
+const PLUGIN_PROJECTTASKDASHBOARD_VERSION = '0.8.0';
 const PLUGIN_PROJECTTASKDASHBOARD_MIN_GLPI_VERSION = '11.0.0';
 const PLUGIN_PROJECTTASKDASHBOARD_MAX_GLPI_VERSION = '12.0.0';
 
@@ -54,6 +55,8 @@ function plugin_init_projecttaskdashboard(): void
 
     if (($_REQUEST['ptd_scope'] ?? '') === 'mytasks') {
         (new MyTasksAjaxSearchContext())->activateFromRequest($_REQUEST);
+    } elseif (($_REQUEST['ptd_scope'] ?? '') === 'supervision') {
+        (new SupervisionAjaxSearchContext())->activateFromRequest($_REQUEST);
     } elseif (isset($_REQUEST['ptd_project_id'])) {
         (new DashboardAjaxSearchContext())->activateFromRequest($_REQUEST);
     }

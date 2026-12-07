@@ -13,6 +13,8 @@ use Throwable;
 
 final class ProjectMenuManager
 {
+    private const SUPERVISION_PAGE = '/plugins/projecttaskdashboard/front/supervision.php';
+
     public function __construct(
         private readonly ActiveProjectProvider $projects = new ActiveProjectProvider(),
         private readonly ProjectDashboardUrl $dashboardUrl = new ProjectDashboardUrl(),
@@ -69,6 +71,23 @@ final class ProjectMenuManager
         }
 
         $menu['projecttaskdashboard_project'] = $sector;
+
+        // Top-level "Tâches" entry: every task of every project in one click.
+        // `default` makes the sector itself clickable in the left menu.
+        if (ProjectTask::canView()) {
+            $menu['projecttaskdashboard_tasks'] = [
+                'title' => 'Tâches',
+                'icon' => 'ti ti-list-check',
+                'default' => self::SUPERVISION_PAGE,
+                'content' => [
+                    'supervision' => [
+                        'title' => '🔭 Toutes les tâches',
+                        'page' => self::SUPERVISION_PAGE,
+                        'icon' => 'ti ti-list-check',
+                    ],
+                ],
+            ];
+        }
         return $menu;
     }
 }

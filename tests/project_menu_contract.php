@@ -61,6 +61,11 @@ assert(str_contains($content['project_4']['page'], 'forcetab='));
 assert($content['mytasks']['title'] === '👤 Mes tâches');
 assert($content['mytasks']['page'] === '/plugins/projecttaskdashboard/front/mytasks.php');
 
+$tasks = $out['projecttaskdashboard_tasks'];
+assert($tasks['title'] === 'Tâches');
+assert($tasks['default'] === '/plugins/projecttaskdashboard/front/supervision.php', 'top-level entry must be clickable');
+assert($tasks['content']['supervision']['page'] === $tasks['default']);
+
 assert($content['project_4']['title'] === '📁 Alpha', 'default emoji stays 📁');
 
 // Issue #23: custom emoji, and projects can be hidden from the quick menu.
@@ -77,6 +82,10 @@ Session::$interface = 'helpdesk';
 $helpdesk = ['helpdesk' => ['title' => 'Assistance']];
 assert((new ProjectMenuManager())->redefine($helpdesk) === $helpdesk, 'project sector must not be injected into helpdesk menu');
 Session::$interface = 'central';
+
+ProjectTask::$canView = false;
+assert(!isset((new ProjectMenuManager())->redefine([])['projecttaskdashboard_tasks']), 'no Tâches entry without task rights');
+ProjectTask::$canView = true;
 
 Project::$canView = false;
 $unchanged = ['tools' => ['title' => 'Outils']];
