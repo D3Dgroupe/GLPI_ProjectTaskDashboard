@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.0
+
+### Ajouté
+
+- Entrée **« Tâches »** de premier niveau dans le menu de gauche (clic direct) menant à `front/supervision.php` : toutes les tâches de
+  tous les projets dans un tableau, sans passer par les projets.
+- Filtres natifs GLPI (projet, état, utilisateur/groupe, dates, etc.), recherches sauvegardées, tri, pagination, exports, couleurs d'état,
+  édition en ligne et fenêtre modale, comme dans « Mes tâches ». Session de recherche propre (aucune fuite vers les autres vues).
+- Aucun droit propre au plugin et **aucune élévation de droits** : chacun ne voit que les projets et tâches que GLPI l'autorise à voir
+  (contrairement à « Mes tâches », qui restreint elle-même la liste).
+- Les projets terminés ne sont pas exclus ; filtrer sur l'état ou le projet pour les écarter.
+
 ## 0.7.0
 
 ### Ajouté
