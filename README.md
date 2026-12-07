@@ -30,6 +30,9 @@ Plugin **GLPI 11** ajoutant un onglet **📊 Pilotage des tâches** à chaque pr
 - Menu `Projet` : emoji personnalisé par projet et choix des projets affichés dans le menu rapide, depuis le bas du formulaire du projet (`Emoji du projet`, `Afficher dans le menu rapide`). Par défaut : 📁 et affiché. Les projets terminés n'y apparaissent jamais ; masquer un projet du menu ne le retire pas de `Mes tâches`.
 - Fields optionnel : détection dynamique de `Module` et `Priorité`.
 - Colonnes équipe séparées en V1 : `Utilisateurs` et `Groupes`.
+- Entrée de menu **Tâches** (premier niveau) : vue de supervision de toutes les tâches de tous les projets, avec les filtres natifs
+  (projet, état, personne, date). Elle applique les droits natifs de GLPI, sans élévation : un utilisateur ne voit que les projets
+  qu'il a le droit de voir. Les projets terminés y figurent (filtrer par état ou projet).
 - L'onglet natif `Tâches de projet` reste inchangé.
 
 ## Lien GitHub
